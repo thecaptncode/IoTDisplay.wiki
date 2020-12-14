@@ -1,4 +1,3 @@
-##Commands
 Help is available by command class:
 * [Basic commands](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Basic)
   * [Get Screen](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Basic#Get%20Screen)

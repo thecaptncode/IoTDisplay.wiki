@@ -1,9 +1,8 @@
-##Render Commands
 The following commands accept a JSON document for their parameters.  They each perform a render function 
 and are executed using an HTTP Post.  They return one of the following HTTP responses upon completion:
 Accepted (202), BadRequest (400) or InternalServerError (500).
 
-###Image
+### Image
 URL: /api/IoTDisplay/Image  
 Loads an image from a file on the screen.  
 
@@ -39,7 +38,7 @@ POST /api/IoTDisplay/Image
   default: false  
   example: false
 
-###Draw
+### Draw
 URL: /api/IoTDisplay/Draw  
 Draws an SVG object(s) on the screen.  
 
@@ -95,7 +94,7 @@ POST /api/IoTDisplay/Draw
   default: false  
   example: false
 
-###Text
+### Text
 URL: /api/IoTDisplay/Text  
 Places text on the screen.  
 

@@ -1,9 +1,8 @@
-##Clock Commands
 The following commands accept a JSON document for their parameters.  They each perform a clock function
 and are executed using an HTTP Post.  They return one of the following HTTP responses upon completion: 
 Accepted (202), BadRequest (400) or InternalServerError (500).
 
-###Clock
+### Clock
 URL: /api/IoTDisplay/Clock  
 Add a clock to the screen.
 
@@ -21,7 +20,7 @@ POST /api/IoTDisplay/Clock
   default: _Device default_  
   example: America/New_York
 
-###ClockImage
+### ClockImage
 URL: /api/IoTDisplay/ClockImage  
 Add an image from a file to a clock.
 
@@ -57,7 +56,7 @@ POST /api/IoTDisplay/ClockImage
   Filename of the image to place on the screen.  
   example: /home/pi/nyc.png
 
-###ClockDraw
+### ClockDraw
 URL: /api/IoTDisplay/ClockDraw  
 Add a drawing to a clock.
 
@@ -113,7 +112,7 @@ POST /api/IoTDisplay/ClockDraw
   default: _Foreground Color_  
   example: `<circle cx="150" cy="100" r="80" fill="green" /> <text x="150" y="120" font-size="60" text-anchor="middle" fill="white">{0:ddd MM/dd/yy h:mm tt}</text>`
 
-###ClockTime
+### ClockTime
 URL: /api/IoTDisplay/ClockTime  
 Add a time area to a clock.
 
@@ -215,7 +214,7 @@ Font weight of the time.
   default: _Screen background color_  
   example: #ffffff
 
-###ClockDelete
+### ClockDelete
 URL: /api/IoTDisplay/ClockDelete  
 Delete a clock.
 
