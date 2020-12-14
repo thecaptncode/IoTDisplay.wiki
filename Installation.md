@@ -1,5 +1,3 @@
-### Installation
-
 Set up a Raspberry Pi 2 or later.  This has been tested on a Raspberry Pi 3B+ running
 Raspberry Pi OS Lite (32-bit).
 
