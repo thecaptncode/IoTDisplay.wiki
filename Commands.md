@@ -1,0 +1,18 @@
+##Commands
+Help is available by command class:
+* [Basic commands](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Basic)
+  * [Get Screen](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Basic#Get%20Screen)
+  * [LastUpdated](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Basic#LastUpdated)
+  * [Refresh](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Basic#Refresh)
+  * [Clear](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Basic#Clear)
+  * [ClockClear](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Basic#ClockClear)
+* [Render commands](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render)
+  * [Image](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#Image)
+  * [Draw](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#Draw)
+  * [Text](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#Text)
+* [Clock commands](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Clock)
+  * [Clock](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Clock#Clock)
+  * [ClockImage](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Clock#ClockImage)
+  * [ClockDraw](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Clock#ClockDraw)
+  * [ClockTime](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Clock#ClockTime)
+  * [ClockDelete](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Clock#ClockDelete)
