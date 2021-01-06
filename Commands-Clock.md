@@ -210,7 +210,7 @@ Font weight of the time.
 
 
 * backgroundColor (string) _Optional_  
-  HexColor to use for the clock's background. This is used to erase the previous time.
+  HexColor to use for the clock's background. This is used to erase the previous time.  
   default: _Screen background color_  
   example: #ffffff
 

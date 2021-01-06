@@ -17,7 +17,7 @@ HTTP Responses: Accepted (202), BadRequest (400) or InternalServerError (500)
 
 ### Clear
 /api/IoTDisplay/Clear  
-Clears the screen of everything but clocks.  Screen state file are also deleted.  
+Clears the screen of everything but clocks.  Screen state files are also deleted.  
 HTTP Responses: Accepted (202), BadRequest (400) or InternalServerError (500)
 
 ### ClockClear
