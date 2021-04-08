@@ -1,6 +1,6 @@
 ### The Basics
 The IoTDisplay is a network enabled E-Paper + Raspberry Pi device that can display a variety of information.
-It sets on your network waiting for commands passed to it via the OpenAPI web app.
+It sets on your network waiting for commands passed to it via the OpenAPI web API.
 Although fully OpenAPI compliant, you do not need an OpenAPI enabled client to communicate with the device.
 Any commands can be sent via the HTTP posting of JSON documents.  The displayed screen is kept as a bitmap canvas 
 in memory and its state is stored on the SD card in case of a restart.  Commands are sent to the display to update 
@@ -32,12 +32,12 @@ However, if the driver is set to "none", you can run it on any machine that can 
 debugging purposes.  The web UI is available regardless of platform, and the current canvas can be 
 viewed within the UI at any time.
 
-### Web App and UI
-The accepted hosts and ports for the web app by default is "http://*:5000;http://localhost:5001" but can be 
+### Web API and UI
+The accepted hosts and ports for the web API by default is "http://*:5000;http://localhost:5001" but can be 
 configured using hostsettings.json or by a command line argument including HTTPS URLs if you include a certificate.
 Commands are to be sent to this URL and the full UI can be seen by navigating a browser to (URL)/swagger/index.html.
 The UI will list every command, its JSON schema (where applicable), an example, and the option to try them.
 
 ### Console App
 Commands can also be sent using the console app.  A JSON document is built using command line arguments and sent
-to the web app via HTTP.  Help is available within this app.
+to the web API via HTTP.  Help is available within this app.

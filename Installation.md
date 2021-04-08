@@ -49,7 +49,7 @@ You can verify font installation using `fc-list`.  If the iotdisplay service is 
 it will need to be stopped and restarted (or the system rebooted) in order to use any new font.
 
 Deploy the project to the Raspberry Pi into its own folder such as /usr/local/iotdisplay.  If the
-Console App is desired, it can be deployed to the same folder as the Web App.  
+Console app is desired, it can be deployed to the same folder as the Web API.  
 See https://docs.microsoft.com/en-us/dotnet/iot/deployment
 
 Create a folder for the service to store its state files such as /home/iotdisplay.  /tmp will not
@@ -59,17 +59,17 @@ Update the appsettings.json file with the desired settings including state folde
 driver name.  The display types can be found here
 https://github.com/eXoCooLd/Waveshare.EPaperDisplay/blob/master/Waveshare/Devices/EPaperDisplayType.cs
 
-Test the web app by running:
+Test the web API by running:
 ```
-sudo /usr/local/iotdisplay/IoTDisplay.WebApp
+sudo /usr/local/iotdisplay/IoTDisplay.Api
 ```
 Your E-Paper screen should flash black and white while it is starting.
 
 See if it is running by opening a browser to http://[host name]:5000/swagger/index.html
 
-Back on the Raspberry Pi, stop the web app with Ctrl-C
+Back on the Raspberry Pi, stop the web API with Ctrl-C
 
-Set up WebApp to run as a service:
+Set up API to run as a service:
 
 Create the following as a file in /etc/systemd/system/multi-user.target.wants  named  iotdisplay.service
 ```
@@ -77,7 +77,7 @@ Create the following as a file in /etc/systemd/system/multi-user.target.wants  n
 Description=IoT Display service
 
 [Service]
-ExecStart=/usr/local/iotdisplay/IoTDisplay.WebApp
+ExecStart=/usr/local/iotdisplay/IoTDisplay.Api
 WorkingDirectory=/usr/local/iotdisplay/
 User=root
 Group=root
@@ -94,11 +94,11 @@ Set up to start automatically:
 ```
 sudo systemctl enable iotdisplay
 ```
-Start the web app:
+Start the web API:
 ```
 sudo systemctl start iotdisplay
 ```
-Watch the E-Paper screen to make sure it flashes black and white.  Test the web app one more time in a
+Watch the E-Paper screen to make sure it flashes black and white.  Test the web API one more time in a
 browser.
 
 Hopefully success!
