@@ -1,6 +1,7 @@
 * [Home](https://github.com/thecaptncode/IoTDisplay/wiki/Home)
 * [About E-Paper](https://github.com/thecaptncode/IoTDisplay/wiki/About-E-Paper)
 * [Installation](https://github.com/thecaptncode/IoTDisplay/wiki/Installation)
+* [Configuration](https://github.com/thecaptncode/IoTDisplay/wiki/Configuration)
 * [Commands](https://github.com/thecaptncode/IoTDisplay/wiki/Commands)
     * [Basic](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Basic)
     * [Render](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render)

@@ -21,8 +21,7 @@ sudo shutdown -h now
 ```
 
 Remove power from the system and install a Waveshare E-Paper display with HAT.  The currently supported
-versions can be found here:
-https://github.com/eXoCooLd/Waveshare.EPaperDisplay
+versions can be found [here:](https://github.com/eXoCooLd/Waveshare.EPaperDisplay)
 
 Power the system up and log back in.
 
@@ -55,9 +54,9 @@ See https://docs.microsoft.com/en-us/dotnet/iot/deployment
 Create a folder for the service to store its state files such as /home/iotdisplay.  /tmp will not
 work as the folder is flushed after reboot.
 
-Update the appsettings.json file with the desired settings including state folder and display type
-driver name.  The display types can be found here
-https://github.com/eXoCooLd/Waveshare.EPaperDisplay/blob/master/Waveshare/Devices/EPaperDisplayType.cs
+Update the [appsettings.json file](https://github.com/thecaptncode/IoTDisplay/wiki/Configuration) with the desired 
+settings including state folder and display type name.  The display types can be found 
+[here.](https://github.com/eXoCooLd/Waveshare.EPaperDisplay/blob/master/Waveshare/Devices/EPaperDisplayType.cs)
 
 Test the web API by running:
 ```

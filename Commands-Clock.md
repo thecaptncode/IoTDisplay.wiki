@@ -108,7 +108,8 @@ POST /api/IoTDisplay/ClockDraw
   You can also embed a dotnet standard or custom DateTime format string in your SVG as a format string 
   (example provided).  
   &nbsp;  
-  Alternatively, a hexadecimal color string can be used for a solid fill of the rectangle, with or without a preceding '#' character formatted like: AARRGGB, RRGGBB, ARGB or RGB.  
+  Alternatively, a hexadecimal color string can be used for a solid fill of the rectangle, with or without a preceding
+  '#' character formatted like: AARRGGB, RRGGBB, ARGB or RGB.  
   default: _Foreground Color_  
   example: `<circle cx="150" cy="100" r="80" fill="green" /> <text x="150" y="120" font-size="60" text-anchor="middle" fill="white">{0:ddd MM/dd/yy h:mm tt}</text>`
 

@@ -18,13 +18,14 @@ will be sent to the display at the end of the five-**second** timer.
 This gives you the flexibility to get a near real time display of some information while having the ability to show 
 other information in a less timely manner.  Since E-Paper displays have a limited lifetime of display updates,
 delaying commands that frequently update help extend the life of the display.  Also, as most E-Paper displays
-take several seconds to update, these delays help group changes together so the display spends less time updating
+take several seconds to update, these delays help group changes together, so the display spends less time updating
 and is viewable more of the time.
 
 ### Displays
 This project utilizes [eXoCooLd's Waveshare.EPaperDisplay drivers](https://github.com/eXoCooLd/Waveshare.EPaperDisplay).
 Any display supported by that project is also supported by this project.  The display can be used in portrait or 
-landscape mode.  The driver name and rotation (0°, 90°, 180°, 270°) are set in the appsettings.json file with 0° being
+landscape mode.  The driver name and rotation (0°, 90°, 180°, 270°) are set in the 
+[appsettings.json file](https://github.com/thecaptncode/IoTDisplay/wiki/Configuration) with 0° being
 landscape and 180° being landscape flipped.
 
 Since this is written to use an E-Paper display attached to an SPI interface, it will only work on a Raspberry Pi.
@@ -32,11 +33,21 @@ However, if the driver is set to "none", you can run it on any machine that can 
 debugging purposes.  The web UI is available regardless of platform, and the current canvas can be 
 viewed within the UI at any time.
 
+There is also an included socket server for GUI clients that can be used in conjunction with the E-Paper driver or 
+used standalone.  The socket server supports Graphic and Command clients through a custom protocol.  Graphic clients 
+receive PNG data of screen changes and Command clients receive commands processed by the renderer to be rendered by 
+the client.  Currently, the socket server is only configured to handle Unix Domain Sockets but this is expandable.
+This server does not use the same delays as the E-Paper service. For graphic clients, it will wait for one second of 
+no render activity before sending the affected screen area to the client and five seconds if the command is delayed. 
+For command clients, the commands are sent immediately.
+
 ### Web API and UI
 The accepted hosts and ports for the web API by default is "http://*:5000;http://localhost:5001" but can be 
-configured using hostsettings.json or by a command line argument including HTTPS URLs if you include a certificate.
-Commands are to be sent to this URL and the full UI can be seen by navigating a browser to (URL)/swagger/index.html.
-The UI will list every command, its JSON schema (where applicable), an example, and the option to try them.
+configured using the [appsettings.json file](https://github.com/thecaptncode/IoTDisplay/wiki/Configuration),
+hostsettings.json or by a command line argument including HTTPS URLs if you include a certificate.
+Commands are to be sent to this URL and the full UI can be seen by navigating a browser to 
+(URL)/swagger/index.html. The UI will list every command, its JSON schema (where applicable), an example,
+and the option to try them.
 
 ### Console App
 Commands can also be sent using the console app.  A JSON document is built using command line arguments and sent
