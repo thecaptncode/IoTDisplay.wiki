@@ -13,7 +13,7 @@ The transmissions from the server to the client will be in the format `CCCCDDDDc
 * command is the command to render.
 * Data is the data for the command to use.
 
-###Commands
+### Commands
 
 **graphics**
 
