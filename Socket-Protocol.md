@@ -14,6 +14,7 @@ The transmissions from the server to the client will be in the format `CCCCDDDDc
 * Data is the data for the command to use.
 
 ###Commands
+
 **graphics**
 
 Image data to place on the screen.
@@ -31,16 +32,16 @@ The data will be a binary PNG image.
 
 Clear the screen.
 
-Command clients only.
-
 There is no data used by this command.  DDDD should represent integer 0.
+
+Command clients only.
 
 **image**
 
 Add an image from a local file.
 
 The data will be a json document for the 
-[image command](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#image)
+[image command.](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#image)
 
 Command clients only.
 
@@ -50,7 +51,7 @@ Command clients only.
 Draw an SVG image on the screen.
 
 The data will be a json document for the
-[draw command](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#draw)
+[draw command.](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#draw)
 
 Command clients only.
 
@@ -59,6 +60,6 @@ Command clients only.
 Add text to the screen.
 
 The data will be a json document for the
-[text command](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#text)
+[text command.](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#text)
 
 Command clients only.

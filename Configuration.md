@@ -61,8 +61,8 @@ testing and development since the Web API is still available for viewing screen 
 
 
 * A `DriverType` of `IPCSocket` adds the application's SocketDisplayService for sending screen contents to a 
-  `UnixDomainSocketEndPoint` using a custom protocol.  The `Driver` is the path to the socket file, which will be
-  created when the application starts.  See the wiki
+  `UnixDomainSocketEndPoint` using a [custom protocol.](https://github.com/thecaptncode/IoTDisplay/wiki/Socket-Protocol)
+  The `Driver` is the path to the socket file, which will be created when the application starts.  See the wiki
   [Home page](https://github.com/thecaptncode/IoTDisplay/wiki#displays) for more information on clients and delays.
 
     * The SocketDisplayService is not exclusively for Unix Domain Sockets.  Additional driver types using this service 

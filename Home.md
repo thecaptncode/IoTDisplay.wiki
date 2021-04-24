@@ -35,7 +35,8 @@ any machine that can run .NET 5 for testing and debugging purposes.  The followi
 The web UI is available regardless of platform, and the current canvas can be viewed within the UI at any time.
 
 There is also an included socket server for GUI clients that can be used in conjunction with the E-Paper driver or 
-used standalone.  The socket server supports Graphic and Command clients through a custom protocol.  Graphic clients 
+used standalone.  The socket server supports Graphic and Command clients through a 
+[custom protocol.](https://github.com/thecaptncode/IoTDisplay/wiki/Socket-Protocol)  Graphic clients 
 receive PNG data of screen changes and Command clients receive commands processed by the renderer to be rendered by 
 the client.  Currently, the socket server is only configured to handle Unix Domain Sockets but this is expandable.
 This server does not use the same delays as the E-Paper service. For graphic clients, it will wait for one second of 
