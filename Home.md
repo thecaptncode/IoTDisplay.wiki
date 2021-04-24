@@ -29,9 +29,10 @@ landscape mode.  The driver name and rotation (0°, 90°, 180°, 270°) are set 
 landscape and 180° being landscape flipped.
 
 Since this is written to use an E-Paper display attached to an SPI interface, it will only work on a Raspberry Pi.
-However, if the driver is set to "none", you can run it on any machine that can run .NET 5 for testing and 
-debugging purposes.  The web UI is available regardless of platform, and the current canvas can be 
-viewed within the UI at any time.
+However, if the driver is omitted in from the 
+[appsettings.json file](https://github.com/thecaptncode/IoTDisplay/wiki/Configuration), you can run it on any machine 
+that can run .NET 5 for testing and debugging purposes.  The following paragraph covers another option.  The web UI 
+is available regardless of platform, and the current canvas can be viewed within the UI at any time.
 
 There is also an included socket server for GUI clients that can be used in conjunction with the E-Paper driver or 
 used standalone.  The socket server supports Graphic and Command clients through a custom protocol.  Graphic clients 
