@@ -1,9 +1,9 @@
-The socket server supports Graphic and Command clients through a custom protocol.  Graphic clients receive PNG data of 
-screen changes and Command clients receive commands processed by the renderer to be rendered by the client.  Both
-clients receive a PNG of the current screen at the beginning of the connection.
+The socket server supports graphic and command based clients through a custom protocol.  Graphic clients receive PNG 
+data of screen changes and command clients receive commands processed by the renderer to be rendered by the client.
+Both clients receive a PNG of the current screen at the beginning of the connection.
 
-When a connection is established, the server expects to receive seven bytes from the client.  The ascii bytes should 
-either be "graphic" or "command" to communicate to the server which type of client has connected.  After this
+When a connection is established, the server expects to receive 11 bytes from the client.  The ascii bytes should 
+either be "graphicmode" or "commandmode" to communicate to the server which type of client has connected.  After this
 transmission, the client no longer sends any data to the server and all further communications will be the server
 sending commands to the client.
 
@@ -32,7 +32,7 @@ The data is a binary PNG image.
 
 Clear the screen.
 
-There is no data used by this command.  DDDD represents integer 0.
+There is no data used by this command.  DDDD will be an integer 0.
 
 Applies to command clients only.
 
