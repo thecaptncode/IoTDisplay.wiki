@@ -7,9 +7,9 @@ either be "graphic" or "command" to communicate to the server which type of clie
 transmission, the client no longer sends any data to the server and all further communications will be the server
 sending commands to the client.
 
-The transmissions from the server to the client will be in the format `CCCCDDDDcommandData`
-* CCCC is a 32-bit signed integer containing the length of the command.
-* DDDD is a 32-bit signed integer containing the length of the data.
+The transmissions from the server to the client is in the format `CCCCDDDDcommandData`
+* CCCC is a 32-bit signed integer in binary containing the length of the command.
+* DDDD is a 32-bit signed integer in binary containing the length of the data.
 * command is the command to render.
 * Data is the data for the command to use.
 
@@ -19,47 +19,47 @@ The transmissions from the server to the client will be in the format `CCCCDDDDc
 
 Image data to place on the screen.
 
-When a client connects to the server, this command is sent for the entire screen. Afterwards, only graphic clients
-will receive this command.
+When a client connects to the server, this command is sent for the entire screen. Afterwards, it is only sent to
+graphic clients.
 
-The command will have the format `graphics X,Y,Width,Height`
+The command is in the format `graphics X,Y,Width,Height`
 * X and Y is the location to place the image.
 * Width and Height is the size of the image.
 
-The data will be a binary PNG image.
+The data is a binary PNG image.
 
 **clear**
 
 Clear the screen.
 
-There is no data used by this command.  DDDD should represent integer 0.
+There is no data used by this command.  DDDD represents integer 0.
 
-Command clients only.
+Applies to command clients only.
 
 **image**
 
 Add an image from a local file.
 
-The data will be a json document for the 
+The data is a json document for the 
 [image command.](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#image)
 
-Command clients only.
+Applies to command clients only.
 
 
 **draw**
 
 Draw an SVG image on the screen.
 
-The data will be a json document for the
+The data is a json document for the
 [draw command.](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#draw)
 
-Command clients only.
+Applies to command clients only.
 
 **text**
 
 Add text to the screen.
 
-The data will be a json document for the
+The data is a json document for the
 [text command.](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#text)
 
-Command clients only.
+Applies to command clients only.
