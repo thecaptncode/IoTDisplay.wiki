@@ -1,0 +1,64 @@
+The socket server supports Graphic and Command clients through a custom protocol.  Graphic clients receive PNG data of 
+screen changes and Command clients receive commands processed by the renderer to be rendered by the client.  Both
+clients receive a PNG of the current screen at the beginning of the connection.
+
+When a connection is established, the server expects to receive seven bytes from the client.  The ascii bytes should 
+either be "graphic" or "command" to communicate to the server which type of client has connected.  After this
+transmission, the client no longer sends any data to the server and all further communications will be the server
+sending commands to the client.
+
+The transmissions from the server to the client will be in the format `CCCCDDDDcommandData`
+* CCCC is a 32-bit signed integer containing the length of the command.
+* DDDD is a 32-bit signed integer containing the length of the data.
+* command is the command to render.
+* Data is the data for the command to use.
+
+###Commands
+**graphics**
+
+Image data to place on the screen.
+
+When a client connects to the server, this command is sent for the entire screen. Afterwards, only graphic clients
+will receive this command.
+
+The command will have the format `graphics X,Y,Width,Height`
+* X and Y is the location to place the image.
+* Width and Height is the size of the image.
+
+The data will be a binary PNG image.
+
+**clear**
+
+Clear the screen.
+
+Command clients only.
+
+There is no data used by this command.  DDDD should represent integer 0.
+
+**image**
+
+Add an image from a local file.
+
+The data will be a json document for the 
+[image command](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#image)
+
+Command clients only.
+
+
+**draw**
+
+Draw an SVG image on the screen.
+
+The data will be a json document for the
+[draw command](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#draw)
+
+Command clients only.
+
+**text**
+
+Add text to the screen.
+
+The data will be a json document for the
+[text command](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#text)
+
+Command clients only.

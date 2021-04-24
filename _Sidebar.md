@@ -6,3 +6,4 @@
     * [Basic](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Basic)
     * [Render](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render)
     * [Clock](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Clock)
+* [Socket Protocol](https://github.com/thecaptncode/IoTDisplay/wiki/Socket-Protocol)
