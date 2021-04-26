@@ -28,8 +28,8 @@ Power the system up and log back in.
 Install libgdiplus and fontconfig packages:
 ```
 sudo apt update
-sudo apt-get libgdiplus
-sudo apt-get fontconfig
+sudo apt install libgdiplus
+sudo apt install fontconfig
 ```
 
 The tzdata package is also required but automatically installed with Raspberry PI OS Lite.
@@ -55,7 +55,7 @@ Create a folder for the service to store its state files such as /home/iotdispla
 work as the folder is flushed after reboot.
 
 Update the [appsettings.json file](https://github.com/thecaptncode/IoTDisplay/wiki/Configuration) with the desired 
-settings including state folder and display type name.  The display types can be found 
+settings including state folder and display type name.  The E-Paper display types can be found 
 [here.](https://github.com/eXoCooLd/Waveshare.EPaperDisplay/blob/master/Waveshare/Devices/EPaperDisplayType.cs)
 
 Test the web API by running:
@@ -70,7 +70,7 @@ Back on the Raspberry Pi, stop the web API with Ctrl-C
 
 Set up API to run as a service:
 
-Create the following as a file in /etc/systemd/system/multi-user.target.wants  named  iotdisplay.service
+Create the following as a file in /etc/systemd/system  named  iotdisplay.service
 ```
 [Unit]
 Description=IoT Display service
@@ -91,6 +91,7 @@ Make sure the paths above match the path the project was deployed to.
 
 Set up to start automatically:
 ```
+sudo chmod 755 iotdisplay.service
 sudo systemctl enable iotdisplay
 ```
 Start the web API:
