@@ -54,13 +54,18 @@ See https://docs.microsoft.com/en-us/dotnet/iot/deployment
 Create a folder for the service to store its state files such as /home/iotdisplay.  /tmp will not
 work as the folder is flushed after reboot.
 
+Make sure the state folder can be accessed:
+```
+sudo chown pi.pi /home/iotdisplay
+```
+
 Update the [appsettings.json file](https://github.com/thecaptncode/IoTDisplay/wiki/Configuration) with the desired 
-settings including state folder and display type name.  The E-Paper display types can be found 
+settings including state folder, driver type and driver name.  The E-Paper driver names can be found 
 [here.](https://github.com/eXoCooLd/Waveshare.EPaperDisplay/blob/master/Waveshare/Devices/EPaperDisplayType.cs)
 
 Test the web API by running:
 ```
-sudo /usr/local/iotdisplay/IoTDisplay.Api
+/usr/local/iotdisplay/IoTDisplay.Api
 ```
 Your E-Paper screen should flash black and white while it is starting.
 
@@ -78,8 +83,8 @@ Description=IoT Display service
 [Service]
 ExecStart=/usr/local/iotdisplay/IoTDisplay.Api
 WorkingDirectory=/usr/local/iotdisplay/
-User=root
-Group=root
+User=pi
+Group=pi
 Restart=on-failure
 SyslogIdentifier=iotdisplay
 
@@ -91,7 +96,7 @@ Make sure the paths above match the path the project was deployed to.
 
 Set up to start automatically:
 ```
-sudo chmod 755 iotdisplay.service
+sudo chmod 644 /etc/systemd/system/iotdisplay.service
 sudo systemctl enable iotdisplay
 ```
 Start the web API:
