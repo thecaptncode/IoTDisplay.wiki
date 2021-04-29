@@ -26,6 +26,10 @@ Here is a sample combined configuration file.
         "RefreshTime": "2:00"
       },
       {
+        "DriverType": "TCPSocket",
+        "Driver": "127.0.0.1:20000"
+      },
+      {
         "DriverType": "IPCSocket",
         "Driver": "/tmp/iotdisplay.sock"
       }
@@ -60,13 +64,17 @@ testing and development since the Web API is still available for viewing screen 
   as possible.  If omitted, the display will not be refreshed.
 
 
-* A `DriverType` of `IPCSocket` adds the application's SocketDisplayService for sending screen contents to a 
+* A `DriverType` of `TCPSocket` adds the application's SocketDisplayService for sending screen contents to a 
+  TCP `IPEndPoint` using a [custom protocol.](https://github.com/thecaptncode/IoTDisplay/wiki/Socket-Protocol)
+  The `Driver` is the host and port of the listener.  A blank value will default to the system IP and port 11000.  
+  See the wiki
+  [Home page](https://github.com/thecaptncode/IoTDisplay/wiki#displays) for more information on clients and delays.
+
+
+* A `DriverType` of `IPCSocket` adds the application's SocketDisplayService for sending screen contents to a
   `UnixDomainSocketEndPoint` using a [custom protocol.](https://github.com/thecaptncode/IoTDisplay/wiki/Socket-Protocol)
   The `Driver` is the path to the socket file, which will be created when the application starts.  See the wiki
   [Home page](https://github.com/thecaptncode/IoTDisplay/wiki#displays) for more information on clients and delays.
-
-    * The SocketDisplayService is not exclusively for Unix Domain Sockets.  Additional driver types using this service 
-  could be added to the DisplayServiceHelper.
 
 `Width` and `Height` configure the screen dimensions.  If you use an `eXoCooLd.Waveshare.EPaperDisplay` driver, any 
 values entered here will be ignored, and the screen dimensions of the chosen E-Paper display will be used instead.
