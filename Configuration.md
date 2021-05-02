@@ -3,9 +3,9 @@ The appsettings.json and appsettings.Development.json files house all the config
 automatically uses the Development file when you are running in debug mode, so you can omit the E-Paper driver in that
 file and test everything else locally.
 
-There are also separate appsettings files for the API and the Console apps.  Since they each use different sections 
-from the configuration file, you can combine their contents into one common file, either locally or on the Raspberry Pi
-for simplicity.
+There are also separate appsettings files for the API, Console and Desktop apps.  Since they each use different
+sections from the configuration file, you can combine their contents into one common file, either locally or on the
+Raspberry Pi for simplicity.
 
 Here is a sample combined configuration file.
 ```json
@@ -43,12 +43,17 @@ Here is a sample combined configuration file.
   },
   "Console": {
     "BaseUrl": "http://localhost:5000/api/Action/"
+  },
+  "Desktop": {
+    "SocketType": "TCPSocket",
+    "Host": "127.0.0.1:20000"
   }
 }
 ```
 
 `Logging` is used by .NET Core and `AllowedHosts` is a Kestrel Web Server host filtering configuration option. 
-The remaining two sections, `Api` and `Console`, are used in this application to configure important features.
+They are only needed by the API application.  The remaining three sections, `Api`, `Console` and `Desktop`, are used 
+by their corresponding applications to configure important features.
 
 #### Api Section
 `Drivers` You can have zero to many drivers configured at a time.  Having no drivers in this section is useful for 
@@ -94,3 +99,10 @@ string, with or without a preceding '#' character formatted like: AARRGGB, RRGGB
 
 #### Console Section
 The only configuration here is the `BaseUrl` which is the URL used by the console app to communicate to the Web API.
+
+#### Desktop Section
+`SocketType` allowed values are `TCPSocket` and `IPCSocket`.
+
+For `TCPSocket`, `Host` is the host and port that the SocketDisplayService is listening on.
+
+For `IPCSocket`, `Host` is the path to the socket file.

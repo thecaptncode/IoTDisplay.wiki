@@ -1,6 +1,7 @@
 The socket server supports graphic and command based clients through a custom protocol.  Graphic clients receive PNG 
 data of screen changes and command clients receive commands processed by the renderer to be rendered by the client.
-Both clients receive a PNG of the current screen at the beginning of the connection.
+Both clients receive a PNG of the current screen at the beginning of the connection via a graphics command, and
+a periodic heartbeat command.
 
 When a connection is established, the server expects to receive 11 bytes from the client.  The ascii bytes should 
 either be "graphicmode" or "commandmode" to communicate to the server which type of client has connected.  After this
@@ -28,6 +29,12 @@ The command is in the format `graphics X,Y,Width,Height`
 
 The data is a binary PNG image.
 
+**heartbeat**
+
+This is sent by the server every 60 seconds if there is no other activity.
+
+There is no data used by this command.  DDDD will be an integer 0.
+
 **clear**
 
 Clear the screen.
@@ -44,7 +51,6 @@ The data is a json document for the
 [image command.](https://github.com/thecaptncode/IoTDisplay/wiki/Commands-Render#image)
 
 Applies to command clients only.
-
 
 **draw**
 

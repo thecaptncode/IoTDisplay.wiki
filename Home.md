@@ -38,19 +38,25 @@ There is also an included socket server for GUI clients that can be used in conj
 used standalone.  The socket server supports Graphic and Command clients through a 
 [custom protocol.](https://github.com/thecaptncode/IoTDisplay/wiki/Socket-Protocol)  Graphic clients 
 receive PNG data of screen changes and Command clients receive commands processed by the renderer to be rendered by 
-the client.  Currently, the socket server is only configured to handle Unix Domain Sockets but this is expandable.
-This server does not use the same delays as the E-Paper service. For graphic clients, it will wait for one second of 
-no render activity before sending the affected screen area to the client and five seconds if the command is delayed. 
-For command clients, the commands are sent immediately.
+the client.  This server does not use the same delays as the E-Paper service. For graphic clients, it will wait for 
+one second of no render activity before sending the affected screen area to the client and five seconds if the 
+command is delayed. For command clients, the commands are sent immediately.
 
 ### Web API and UI
 The accepted hosts and ports for the web API by default is "http://*:5000;http://localhost:5001" but can be 
 configured using the [appsettings.json file](https://github.com/thecaptncode/IoTDisplay/wiki/Configuration),
 hostsettings.json or by a command line argument including HTTPS URLs if you include a certificate.
 Commands are to be sent to this URL and the full UI can be seen by navigating a browser to 
-(URL)/swagger/index.html. The UI will list every command, its JSON schema (where applicable), an example,
+(URL)/swagger/index.html. The UI will list every command, its json schema (where applicable), an example,
 and the option to try them.
 
 ### Console App
-Commands can also be sent using the console app.  A JSON document is built using command line arguments and sent
+Commands can also be sent using the console app.  A json document is built using command line arguments and sent
 to the web API via HTTP.  Help is available within this app.
+
+### Desktop App
+This is a GUI client that can connect to the socket server and view near real time screen changes.  It is
+written using Avalonia, so it can be compiled to run on Windows, Linux and macOS.  At the heart of this app is a
+standalone Avalonia control that communicates with the server and renders as the screen image.  This control could
+easily be included in your own Avalonia app for custom purposes.  There is currently only a graphics client Avalonia 
+control.  A command client Avalonia control is in the works.
