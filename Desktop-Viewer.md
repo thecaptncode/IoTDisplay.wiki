@@ -1,9 +1,9 @@
 The Display Viewer is a GUI client that can connect to the socket server and view near real time display changes.
 It is written using Avalonia, so it can be compiled to run on Windows, Linux and macOS.  At the heart of this app
-is a standalone Avalonia control that communicates with the server and renders a duplicate of the screen image.
+is a standalone Avalonia control that communicates with the server and renders a duplicate of the display image.
 This control can easily be included in your own Avalonia app for custom purposes.
 
-There are both a graphics and command client version of the Avalonia control.  The graphics control receives PNG
+There are both a graphics and command client versions of the Avalonia control.  The graphics control receives PNG
 images of the changed area of a screen and updates the GUI accordingly.  The command client receives render commands
 that were processed by the server and renders them locally for display.  The downside to this version is the fonts
 used on the server must be installed locally to render correctly.  The upsides are a lot less network traffic is
@@ -25,7 +25,7 @@ xmlns:views="clr-namespace:IoTDisplay.Desktop"
 
 You can use your own namespace if you change the namespace in the client and CommunicationService classes.
 
-Within your screen or user control, add a line similar to this:
+In your screen or user control, add a line similar to this:
 ```xml
 <views:CommandClient Name="iotDisplay" Width="800" Height="480" SocketType="TCPSocket" Host="192.168.1.11">
 </views:CommandClient> 
@@ -37,7 +37,10 @@ configured to use for the display.  Details on the SocketType and Host can be fo
 also be set programmatically by your own code.  The provided sample screen reads SocketType and Host from a
 configuration file, for example, and sets them in the code behind.
 
-There is also a ConnectionChanged event that is raised whenever the Socket connection status changes.  If desired,
+There is also a ConnectionChanged event that is raised whenever the socket connection status changes.  If desired,
 your program can look for that event and handle it accordingly.  CommunicationService.ConnectionChangedEventArgs
-is passed as the event arguments for details on the connection change.  The client also has IsConnected and
+is passed as the event arguments with details on the connection change.  The client also has IsConnected and
 ConnectionMessage properties with the current connection status.
+
+The sample screen also looks for PointerPressed and PointerWheelChanged events on the client just to showcase the
+possibility of using those events to trigger context sensitive actions within your own application.
