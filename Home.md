@@ -55,8 +55,8 @@ Commands can also be sent using the console app.  A json document is built using
 to the web API via HTTP.  Help is available within this app.
 
 ### Desktop App
-This is a GUI client that can connect to the socket server and view near real time screen changes.  It is
+This is a GUI client that can connect to the socket server and view near real time display changes.  It is
 written using Avalonia, so it can be compiled to run on Windows, Linux and macOS.  At the heart of this app is a
-standalone Avalonia control that communicates with the server and renders as the screen image.  This control could
-easily be included in your own Avalonia app for custom purposes.  There is currently only a graphics client Avalonia 
-control.  A command client Avalonia control is in the works.
+standalone Avalonia control that communicates with the server and renders a duplicate of the screen image.  This
+control can easily be included in your own Avalonia app for custom purposes. More information can be found
+[here](https://github.com/thecaptncode/IoTDisplay/wiki/Desktop-Viewer).
